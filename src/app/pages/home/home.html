@@ -1,0 +1,14 @@
+<h2>Listado de Personas</h2>
+
+<button (click)="toggleFilter()">
+  {{ personService.showOnlyActive()
+      ? 'Mostrar todas las personas'
+      : 'Mostrar solo personas activas' }}
+</button>
+
+<div class="grid">
+  <app-person-card
+    *ngFor="let person of personService.persons()"
+    [person]="person">
+  </app-person-card>
+</div>

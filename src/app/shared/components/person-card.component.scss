@@ -1,0 +1,48 @@
+.card {
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,.1);
+  transition: transform .2s, opacity .2s;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &.inactive {
+    opacity: 0.6;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  padding: .2rem .6rem;
+  border-radius: 12px;
+  font-size: .8rem;
+
+  &.active {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &.inactive {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+.links a {
+  margin-right: .5rem;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  gap: .5rem;
+  margin-top: .8rem;
+}

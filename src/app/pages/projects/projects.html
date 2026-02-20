@@ -1,0 +1,59 @@
+<button (click)="goHome()">← Volver al Home</button>
+
+<!-- ERROR -->
+<p *ngIf="error()" class="error">{{ error() }}</p>
+
+<!-- ENCABEZADO PERSONA -->
+<div *ngIf="person()" class="person-header">
+  <h2>{{ person()?.firstName }} {{ person()?.lastName }}</h2>
+  <p><strong>Profesión:</strong> {{ person()?.profession }}</p>
+  <p><strong>Bio:</strong> {{ person()?.bio }}</p>
+
+  <div class="links">
+    <a *ngFor="let link of person()?.contactLinks"
+       [href]="link.url"
+       target="_blank">
+      🔗 {{ link.name }}
+    </a>
+  </div>
+</div>
+
+<!-- FILTRO -->
+<div class="filter-bar">
+  <input type="number"
+         placeholder="Costo mínimo"
+         #costInput
+         (change)="applyFilter(costInput.value)" />
+
+  <button (click)="applyFilter(costInput.value)">Filtrar</button>
+  <button *ngIf="filterApplied()" (click)="clearFilter()">Limpiar</button>
+</div>
+
+<p *ngIf="filterApplied()">
+  Mostrando proyectos con costo ≥ {{ minCost() | currency }}
+</p>
+
+<!-- LISTADO -->
+<div *ngIf="projects().length === 0">
+  <p *ngIf="!filterApplied()">Esta persona no tiene proyectos registrados</p>
+  <p *ngIf="filterApplied()">No se encontraron proyectos con costo mayor a {{ minCost() }}</p>
+</div>
+
+<div class="projects-grid">
+  <div class="project-card" *ngFor="let p of projects()">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.description }}</p>
+
+    <p class="tags">{{ p.technologies }}</p>
+
+    <span class="status">{{ p.status }}</span>
+    <p><strong>Costo:</strong> {{ p.cost | currency }}</p>
+    <p><strong>Fechas:</strong> {{ p.startDate }} - {{ p.endDate || 'En curso' }}</p>
+
+    <a *ngIf="p.projectLink"
+       [href]="p.projectLink.url"
+       target="_blank">
+      {{ iconFor(p.projectLink.name) }} {{ p.projectLink.name }}
+    </a>
+  </div>
+</div>

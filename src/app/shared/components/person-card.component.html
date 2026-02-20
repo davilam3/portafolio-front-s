@@ -1,0 +1,29 @@
+<div class="card" [ngClass]="{ inactive: !person.active }">
+
+  <div class="header">
+    <h3>{{ person.firstName }} {{ person.lastName }}</h3>
+    <span class="badge" [ngClass]="person.active ? 'active' : 'inactive'">
+      {{ person.active ? 'Activo' : 'Inactivo' }}
+    </span>
+  </div>
+
+  <p><strong>Profesión:</strong> {{ person.profession }}</p>
+  <p><strong>Ubicación:</strong> {{ person.location }}</p>
+  <p><strong>Proyectos:</strong> {{ person.projectCount }}</p>
+
+  <div class="links">
+    <a *ngFor="let link of person.contactLinks"
+       [href]="link.url"
+       target="_blank"
+       title="{{ link.name }}">
+      {{ iconFor(link.name) }}
+    </a>
+  </div>
+
+  <div class="actions">
+    <button (click)="verProyectos()">Ver Proyectos</button>
+    <button (click)="toggleActive()">
+      {{ person.active ? 'Desactivar' : 'Activar' }}
+    </button>
+  </div>
+</div>
